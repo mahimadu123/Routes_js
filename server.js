@@ -13,6 +13,10 @@ app.get("/users",(req,res)=>{
 app.post("/users",(req,res)=>{
     res.send("A new user has been added.");
 })
+app.all('/*splat',(req,res)=>{
+    res.status(404).send("<h1>404-page not found</h1>")
+})
+
 app.listen(3000,function(){
     console.log("Server is running on http://localhost:3000");
 })
